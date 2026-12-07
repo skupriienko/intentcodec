@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-intent-dere-codec"
+version = "0.1.0"
+description = "Symbolic Intent and Referential Binding Engine: Fillmore Case-Grammar Neural Tongue Codec and De Re vs De Dicto Entity/URI Verifier"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+requires-python = ">=3.11"
+keywords = [
+  "semantic-frame",
+  "case-grammar",
+  "fillmore",
+  "de-re",
+  "de-dicto",
+  "entity-binding",
+  "hallucination-guard",
+  "agent-intent"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+neural-intent-dere-codec = "neural_intent_dere_codec.cli:main"
+neural-intent-dere-codec-mcp = "neural_intent_dere_codec.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neural_intent_dere_codec = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
