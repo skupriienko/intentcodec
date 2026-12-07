@@ -39,6 +39,12 @@ dependencies = []
 neural-intent-dere-codec = "neural_intent_dere_codec.cli:main"
 neural-intent-dere-codec-mcp = "neural_intent_dere_codec.mcp_server:main"
 
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/neural-intent-dere-codec"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/neural-intent-dere-codec/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

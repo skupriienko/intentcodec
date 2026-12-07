@@ -12,3 +12,9 @@ build/
 *.db-wal
 *.db-shm
 .env
+
+# Standardized Python / Rust / Test ignores
+.hypothesis/
+target/
+rust/target/
+*.so
