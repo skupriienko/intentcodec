@@ -1,65 +1,62 @@
-# Neural Intent & De Re Codec
+# intentcodec
 
-Fillmore case-grammar symbolic intent codec and De Re vs. De Dicto entity/URI referential binding verifier.
+[![CI](https://github.com/skupriienko/intentcodec/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/intentcodec/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-[![CI](https://github.com/skupriienko/neural-intent-dere-codec/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/neural-intent-dere-codec/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Natural-language agent directives often conflate descriptive labels (*de dicto*) with canonical resource identifiers (*de re*), leading to wrong-target tool invocations. `neural-intent-dere-codec` encodes directives into compact Fillmore case-grammar wire frames and deterministically verifies every tool call's entity/URI bindings against an authoritative registry.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `engine.py` | Fillmore case-grammar encoder/decoder and *de re* URI/entity binding verifier |
-| `models.py` | Typed models (`NeuralFrame`, `EntityBinding`, `DeReVerificationResult`, `BindingIssue`, `CASE_ROLES`) |
-| `cli.py` | CLI with `encode`, `decode`, `verify-dere`, and `check-license` subcommands |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing 4 codec & binding tools |
-| `license_guard.py` | Apache-2.0 open-source license status helper |
+Stop LLM tool-call hallucinations and bloated natural-language agent directives: Fillmore case-grammar compact wire codec and rigid de re URI ground-truth binding verifier.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/neural-intent-dere-codec.git"
+pip install -e .
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Run the verified quickstart script:
 
 ```bash
-python -m neural_intent_dere_codec.cli encode --directive "Deploy service alpha to staging" --agent deployer
-python -m neural_intent_dere_codec.cli decode --frame-str "AGENT=deployer|ACTION=deploy|PATIENT=service_alpha"
-python -m neural_intent_dere_codec.cli verify-dere --tool-call-json call.json --registry-json registry.json
-python -m neural_intent_dere_codec.cli check-license
+python examples/quickstart.py
+intentcodec --help
 ```
 
-## Python API Quickstart
-
 ```python
-from neural_intent_dere_codec import (
-    encode_neural_frame,
-    decode_neural_frame,
+"""Quickstart example for intentcodec."""
+from intentcodec import (
     bind_entity_uri,
+    decode_neural_frame,
+    encode_neural_frame,
     verify_dere_binding,
 )
 
-frame = encode_neural_frame("Archive old logs in bucket-a", agent="archiver")
-binding = bind_entity_uri("bucket-a", "s3://prod-archive/bucket-a")
+frame = encode_neural_frame("deploy service-api to prod-cluster", default_agent="deployer")
+decoded = decode_neural_frame(frame.compact_wire)
+assert decoded.action == frame.action
+
+reg = {"target": bind_entity_uri("prod-cluster", "urn:cluster:prod-eu-1")}
+res = verify_dere_binding({"target": "urn:cluster:prod-eu-1"}, reg, required_slots=["target"])
+assert res.valid is True
+print("intentcodec quickstart OK:", frame.compact_wire)
 ```
 
-## MCP Server Configuration
+## Technical Architecture & Specialist Reference
 
-`neural-intent-dere-codec` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `encode_neural_frame`, `decode_neural_frame`, `bind_entity_uri`, `verify_dere_binding`.
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-```json
-{
-  "mcpServers": {
-    "neural-intent-dere-codec": {
-      "command": "neural-intent-dere-codec-mcp",
-      "args": []
-    }
-  }
-}
-```
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` | Fillmore case-grammar encoder/decoder (`encode_neural_frame`, `decode_neural_frame`) and de re binding verifier (`bind_entity_uri`, `verify_dere_binding`). |
+| `models.py` | Typed models (`NeuralFrame`, `EntityBinding`, `BindingIssue`, `DeReVerificationResult`). |
+| `cli.py` & `mcp_server.py` | CLI (`encode`, `decode`, `verify-dere`, `check-license`) and MCP server. |
 
-## License
+- **CLI subcommands:** `encode`, `decode`, `verify-dere`, `check-license`
+- **MCP server:** `intentcodec-mcp` (stdio JSON-RPC 2.0)
 
-Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for full terms.
+## When NOT to Use
+
+- You need a general-purpose natural language parser (spaCy/Stanza) or binary protobuf/msgpack serializer.
+- Your agent tools do not use URI/resource bindings.
+- You want semantic vector similarity rather than strict ground-truth registry verification.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

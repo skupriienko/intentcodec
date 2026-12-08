@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for neural-intent-dere-codec."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for intentcodec."""
 
 from __future__ import annotations
 
@@ -141,7 +141,7 @@ def handle_request(raw_line: str) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "neural-intent-dere-codec-mcp",
+                    "name": "intentcodec-mcp",
                     "version": __version__,
                 },
             },
@@ -197,7 +197,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entrypoint for neural-intent-dere-codec-mcp."""
+    """Entrypoint for intentcodec-mcp."""
     return serve_stdio()
 
 

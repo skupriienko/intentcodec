@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from neural_intent_dere_codec import bind_entity_uri, verify_dere_binding
+from intentcodec import bind_entity_uri, verify_dere_binding
 
 
 def test_mutation_de_dicto_description_rejected() -> None:

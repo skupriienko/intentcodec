@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from neural_intent_dere_codec import decode_neural_frame, encode_neural_frame
+from intentcodec import decode_neural_frame, encode_neural_frame
 
 
 def test_property_roundtrip_preserves_core_slots() -> None:

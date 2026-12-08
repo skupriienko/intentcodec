@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from neural_intent_dere_codec import (
+from intentcodec import (
     bind_entity_uri,
     decode_neural_frame,
     encode_neural_frame,
 )
-from neural_intent_dere_codec.mcp_server import MAX_FRAME_BYTES, handle_request
+from intentcodec.mcp_server import MAX_FRAME_BYTES, handle_request
 
 
 def test_fuzz_malformed_wires_and_directives_raise_value_error() -> None:

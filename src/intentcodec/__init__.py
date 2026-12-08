@@ -29,4 +29,4 @@ __all__ = [
     "verify_dere_binding",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

@@ -1,4 +1,4 @@
-"""OSS Apache-2.0 license status helper for neural-intent-dere-codec."""
+"""OSS Apache-2.0 license status helper for intentcodec."""
 
 from __future__ import annotations
 

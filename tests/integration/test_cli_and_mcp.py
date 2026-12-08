@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from neural_intent_dere_codec.cli import main as cli_main
-from neural_intent_dere_codec.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from intentcodec.cli import main as cli_main
+from intentcodec.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_integration_cli_end_to_end(tmp_path: Path) -> None:

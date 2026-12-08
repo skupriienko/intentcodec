@@ -1,4 +1,4 @@
-"""CLI entrypoint for neural-intent-dere-codec."""
+"""CLI entrypoint for intentcodec."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .license_guard import check_license
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="neural-intent-dere-codec",
+        prog="intentcodec",
         description="Fillmore Case-Grammar Neural Tongue & De Re Entity/URI Verifier",
     )
     sub = parser.add_subparsers(dest="command", required=True)

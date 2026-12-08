@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/neural-intent-dere-codec/security/advisories/new).
+Please report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/skupriienko/intentcodec/security/advisories/new).
 
 Do **not** open a public GitHub issue for security vulnerabilities.
 

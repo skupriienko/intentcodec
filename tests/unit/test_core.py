@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from neural_intent_dere_codec import (
+from intentcodec import (
     bind_entity_uri,
     check_license,
     decode_neural_frame,

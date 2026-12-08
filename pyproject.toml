@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "neural-intent-dere-codec"
-version = "0.1.0"
-description = "Symbolic Intent and Referential Binding Engine: Fillmore Case-Grammar Neural Tongue Codec and De Re vs De Dicto Entity/URI Verifier"
+name = "intentcodec"
+version = "0.1.1"
+description = "Stop LLM tool-call hallucinations and bloated natural-language agent directives: Fillmore case-grammar compact wire codec and rigid de re URI ground-truth binding verifier."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -36,20 +36,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-neural-intent-dere-codec = "neural_intent_dere_codec.cli:main"
-neural-intent-dere-codec-mcp = "neural_intent_dere_codec.mcp_server:main"
+intentcodec = "intentcodec.cli:main"
+intentcodec-mcp = "intentcodec.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/neural-intent-dere-codec"
+Repository = "https://github.com/skupriienko/intentcodec"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/neural-intent-dere-codec/issues"
+Issues = "https://github.com/skupriienko/intentcodec/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-neural_intent_dere_codec = ["py.typed"]
+intentcodec = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
