@@ -21,6 +21,7 @@ intentcodec --help
 
 ```python
 """Quickstart example for intentcodec."""
+
 from intentcodec import (
     bind_entity_uri,
     decode_neural_frame,

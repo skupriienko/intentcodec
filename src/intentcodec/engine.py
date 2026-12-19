@@ -144,11 +144,7 @@ def encode_neural_frame(directive: str, default_agent: str = "agent") -> NeuralF
         "CONSTRAINT": " ".join(buckets["CONSTRAINT"]).strip(),
     }
 
-    parts = [
-        f"{_ROLE_TAG_MAP[role]}={_escape_wire(val)}"
-        for role, val in slots.items()
-        if val
-    ]
+    parts = [f"{_ROLE_TAG_MAP[role]}={_escape_wire(val)}" for role, val in slots.items() if val]
     wire = "|".join(parts)
     ratio = round(len(cleaned) / max(1, len(wire)), 4)
     digest = hashlib.sha256(wire.encode("utf-8")).hexdigest().upper()
