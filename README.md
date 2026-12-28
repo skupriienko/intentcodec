@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/skupriienko/intentcodec/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/intentcodec/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
+
+`intentcodec` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
+
+## The Problem
 Stop LLM tool-call hallucinations and bloated natural-language agent directives: Fillmore case-grammar compact wire codec and rigid de re URI ground-truth binding verifier.
 
 ## Installation
@@ -41,7 +45,15 @@ print("intentcodec quickstart OK:", frame.compact_wire)
 
 ## Technical Architecture & Specialist Reference
 
-See [docs/spec.md](docs/spec.md) for the full specification.
+See [docs/spec.md](docs/spec.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for the full specification.
+
+## Competitive Comparison Matrix
+
+| Capability | `intentcodec` | Raw JSON/Prose Prompts | Generic Parsers (spaCy) |
+| :--- | :---: | :---: | :---: |
+| Fillmore case-grammar compact wire codec | Yes | No | No |
+| Rigid de re URI ground-truth binding | Yes | No | No |
+| Zero-dep Python + MCP stdio server | Yes | N/A | No |
 
 | Component | Responsibility |
 | :--- | :--- |
